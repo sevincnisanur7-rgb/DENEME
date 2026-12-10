@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nova Studio — Modern Web Şablonu</title>
+  <style>
+    /* --- RENK DEĞİŞKENLERİ --- */
+    :root {
+      --bg-color: #ffffff;
+      --bg-secondary: #f8fafc;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --border-color: #e2e8f0;
+      --card-bg: #ffffff;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+    }
+
+    [data-theme="dark"] {
+      --bg-color: #0b1120;
+      --bg-secondary: #111827;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --border-color: #1e293b;
+      --card-bg: #1e293b;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    }
+
+    /* --- TEMEL SIFIRLAMA --- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      line-height: 1.6;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* --- ÜST MENÜ (NAVBAR) --- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-color);
+      border-bottom: 1px solid var(--border-color);
+      backdrop-filter: blur(8px);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 72px;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 28px;
+      align-items: center;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-secondary);
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .theme-btn {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+    }
+
+    /* --- KARŞILAMA ALANI (HERO) --- */
+    .hero {
+      padding: 100px 0 90px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      color: var(--accent);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      max-width: 640px;
+      margin: 0 auto 36px;
+      font-size: 1.125rem;
+      color: var(--text-secondary);
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: all 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-secondary);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+    }
+
+    /* --- BÖLÜM GENEL STİLLERİ --- */
+    section {
+      padding: 80px 0;
+    }
+
+    .section-alt {
+      background-color: var(--bg-secondary);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 56px;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: var(--text-secondary);
+    }
+
+    /* --- KARTLAR (HİZMETLER / ÖZELLİKLER) --- */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 28px;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      background-color: rgba(37, 99, 235, 0.12);
+      color: var(--accent);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    /* --- HAKKIMIZDA --- */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 48px;
+      align-items: center;
+    }
+
+    .about-box {
+      background: linear-gradient(135deg, var(--accent), #6366f1);
+      border-radius: 20px;
+      padding: 48px;
+      color: #ffffff;
+    }
+
+    .about-box h3 {
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+    }
+
+    .stats {
+      display: flex;
+      gap: 32px;
+      margin-top: 28px;
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 1.8rem;
+    }
+
+    /* --- İLETİŞİM FORMU --- */
+    .contact-form {
+      max-width: 600px;
+      margin: 0 auto;
+      background-color: var(--card-bg);
+      padding: 36px;
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-color);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .form-status {
+      margin-top: 16px;
+      text-align: center;
+      font-weight: 500;
+      color: #10b981;
+      display: none;
+    }
+
+    /* --- ALT BİLGİ (FOOTER) --- */
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 36px 0;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 640px) {
+      nav ul {
+        gap: 14px;
+      }
+      .hide-mobile {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ÜST MENÜ -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="#" class="logo">Nova<span>Studio</span></a>
+      <nav>
+        <ul>
+          <li class="hide-mobile"><a href="#hizmetler">Hizmetler</a></li>
+          <li class="hide-mobile"><a href="#hakkimizda">Hakkımızda</a></li>
+          <li class="hide-mobile"><a href="#iletisim">İletişim</a></li>
+          <li>
+            <button class="theme-btn" id="themeToggle" aria-label="Tema Değiştir">🌙 Karanlık Mod</button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- KARŞILAMA ALANI -->
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="badge">✨ Yeni Nesil Dijital Çözümler</span>
+        <h1>Fikirlerinizi Hızlı ve Modern<br>Web Deneyimlerine Dönüştürün</h1>
+        <p>Kullanıcı odaklı tasarım, yüksek performans ve her cihaza uyumlu altyapı ile markanızı dijital dünyada bir adım öne taşıyın.</p>
+        <div class="btn-group">
+          <a href="#iletisim" class="btn btn-primary">Hemen Başlayalım</a>
+          <a href="#hizmetler" class="btn btn-secondary">Özellikleri İncele</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- HİZMETLER / ÖZELLİKLER -->
+    <section id="hizmetler" class="section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>Neler Sunuyoruz?</h2>
+          <p>İhtiyacınıza göre kolayca özelleştirebileceğiniz temel yapı taşları.</p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-icon">⚡</div>
+            <h3>Yüksek Hız ve Performans</h3>
+            <p>Gereksiz kütüphanelerden arındırılmış temiz kod yapısı sayesinde sayfalarınız saniyeler içinde açılır.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">📱</div>
+            <h3>%100 Mobil Uyumlu</h3>
+            <p>Telefon, tablet ve geniş masaüstü ekranlarda kusursuz görünen esnek ızgara (grid) mimarisi.</p>
+          </div>
+
+          <div class="card">
+            <div class="card-icon">🎨</div>
+            <h3>Kolay Özelleştirme</h3>
+            <p>Tek bir yerden yönetilen CSS renk değişkenleri ile marka kimliğinize uygun renkleri anında uygulayın.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HAKKIMIZDA -->
+    <section id="hakkimizda">
+      <div class="container about-grid">
+        <div>
+          <h2 style="font-size: 2rem; margin-bottom: 16px;">Sade, İşlevsel ve Güvenilir</h2>
+          <p style="color: var(--text-secondary); margin-bottom: 16px;">
+            Bu şablon; ister kişisel portfolyonuzu sergilemek, ister yeni girişiminizi tanıtmak için sıfırdan temiz bir başlangıç yapmanız amacıyla tasarlandı.
+          </p>
+          <p style="color: var(--text-secondary);">
+            Metinleri kendi içeriğinizle değiştirerek dakikalar içinde yayına hazır bir web sitesine sahip olabilirsiniz.
+          </p>
+        </div>
+
+        <div class="about-box">
+          <h3>Rakamlarla Başarı</h3>
+          <p style="opacity: 0.9;">Modern web standartlarına tam uyumlu altyapı.</p>
+          <div class="stats">
+            <div class="stat-item">
+              <strong>%99</strong>
+              <span>Hız Skoru</span>
+            </div>
+            <div class="stat-item">
+              <strong>24/7</strong>
+              <span>Erişilebilirlik</span>
+            </div>
+            <div class="stat-item">
+              <strong>+150</strong>
+              <span>Mutlu Proje</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- İLETİŞİM -->
+    <section id="iletisim" class="section-alt">
+      <div class="container">
+        <div class="section-header">
+          <h2>İletişime Geçin</h2>
+          <p>Sorularınız veya projeleriniz için bize doğrudan mesaj bırakabilirsiniz.</p>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+          <div class="form-group">
+            <label for="name">Adınız Soyadınız</label>
+            <input type="text" id="name" placeholder="Örn: Ahmet Yılmaz" required />
+          </div>
+
+          <div class="form-group">
+            <label for="email">E-posta Adresiniz</label>
+            <input type="email" id="email" placeholder="ornek@eposta.com" required />
+          </div>
+
+          <div class="form-group">
+            <label for="message">Mesajınız</label>
+            <textarea id="message" rows="4" placeholder="Projenizden kısaca bahsedin..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;">Mesajı Gönder</button>
+          <p class="form-status" id="formStatus">✅ Mesajınız başarıyla alındı! En kısa sürede dönüş yapılacaktır.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ALT BİLGİ -->
+  <footer>
+    <div class="container">
+      <p>© 2026 NovaStudio. Tüm hakları saklıdır.</p>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT ETKİLEŞİMLERİ -->
+  <script>
+    // Karanlık / Aydınlık Mod Geçişi
+    const themeToggle = document.getElementById("themeToggle");
+    const rootElement = document.documentElement;
+
+    themeToggle.addEventListener("click", () => {
+      const isDark = rootElement.getAttribute("data-theme") === "dark";
+      if (isDark) {
+        rootElement.removeAttribute("data-theme");
+        themeToggle.textContent = "🌙 Karanlık Mod";
+      } else {
+        rootElement.setAttribute("data-theme", "dark");
+        themeToggle.textContent = "☀️ Aydınlık Mod";
+      }
+    });
+
+    // İletişim Formu Gönderim Simülasyonu
+    const contactForm = document.getElementById("contactForm");
+    const formStatus = document.getElementById("formStatus");
+
+    contactForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      formStatus.style.display = "block";
+      contactForm.reset();
+      setTimeout(() => {
+        formStatus.style.display = "none";
+      }, 5000);
+    });
+  </script>
+
+</body>
+</html>
